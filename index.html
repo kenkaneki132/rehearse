@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>Rehearse · Mock interview coach</title>
+<meta name="description" content="Practice interview answers out loud. On-device Whisper transcription, STAR structure scoring, filler-word and pacing analysis, résumé-based questions and progress tracking. Private: nothing leaves your browser.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.svg" alt="" width="28" height="28">Rehearse</div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="on" data-tab="practice">Practice</button>
+    <button role="tab" data-tab="progress">Progress</button>
+    <button role="tab" data-tab="resume">My résumé</button>
+  </nav>
+</header>
+
+<main>
+  <!-- PRACTICE -->
+  <section id="tab-practice">
+    <div class="chips" id="kinds" role="radiogroup" aria-label="Question type">
+      <button class="chip on" data-kind="mixed">Mixed</button>
+      <button class="chip" data-kind="intro">Intro</button>
+      <button class="chip" data-kind="behavioral">Behavioral</button>
+      <button class="chip" data-kind="technical">Technical</button>
+      <button class="chip" data-kind="resume">From my résumé</button>
+    </div>
+
+    <article class="card question">
+      <span class="kind" id="qKind">behavioral</span>
+      <h1 id="qText">Press “New question” to start.</h1>
+      <div class="row">
+        <button id="next" class="btn">New question</button>
+        <button id="speak" class="btn ghost" title="Hear the question like an interviewer would ask it">🔊 Read aloud</button>
+      </div>
+    </article>
+
+    <article class="card answer">
+      <div class="recorder">
+        <button id="rec" class="rec" aria-label="Start recording">●</button>
+        <div>
+          <div class="clock"><span id="clock">0:00</span> <small>/ target 2:00</small></div>
+          <div class="bar"><i id="clockBar"></i></div>
+          <p class="hint" id="recHint">Answer out loud. Transcription happens on your device.</p>
+        </div>
+      </div>
+      <details id="typeBox"><summary>…or type your answer</summary>
+        <textarea id="typed" rows="6" placeholder="Type your answer here"></textarea>
+        <button id="analyzeTyped" class="btn">Analyze typed answer</button>
+      </details>
+      <div class="loader" id="loader" hidden><progress id="prog" max="1" value="0"></progress><span id="status"></span></div>
+    </article>
+
+    <section id="result" hidden>
+      <div class="grid">
+        <article class="card score">
+          <div class="ring" id="ring"><b id="score">0</b><small>/ 100</small></div>
+          <div class="parts" id="parts"></div>
+        </article>
+        <article class="card"><h2>STAR structure</h2><ul class="star" id="star"></ul></article>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="grid">
+        <article class="card"><h2>Coaching tips</h2><ul class="tips" id="tips"></ul></article>
+        <article class="card"><h2>Your answer <small>fillers & hedges highlighted</small></h2><p class="transcript" id="transcript"></p>
+          <div class="row"><button id="retry" class="btn ghost">↻ Retry this question</button><button id="next2" class="btn">Next question →</button></div></article>
+      </div>
+    </section>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="tab-progress" hidden>
+    <div class="tiles" id="pStats"></div>
+    <article class="card"><h2>Score over time <small id="pTrend"></small></h2><svg id="chart" viewBox="0 0 600 180" role="img" aria-label="Score history chart"></svg></article>
+    <article class="card"><h2>Sessions <small><button class="link" id="export">export</button> · <button class="link" id="clear">clear</button></small></h2><ol class="sessions" id="sessions"></ol></article>
+  </section>
+
+  <!-- RÉSUMÉ -->
+  <section id="tab-resume" hidden>
+    <article class="card">
+      <h2>Paste your résumé</h2>
+      <p class="hint">Rehearse turns each achievement bullet into a probing question, the kind interviewers ask to test whether you really did it. Stored only in this browser.</p>
+      <textarea id="resume" rows="12" placeholder="- Designed secure RESTful microservices processing millions of transactions&#10;- Launched a Redis-backed UPI service, improving reliability by 40%"></textarea>
+      <p class="hint" id="resumeInfo"></p>
+      <ol class="preview" id="resumeQs"></ol>
+    </article>
+  </section>
+
+  <footer>
+    <label>Speech model <select id="model"><option value="Xenova/whisper-base.en">Whisper base.en (accurate, ~75 MB)</option><option value="Xenova/whisper-tiny.en">Whisper tiny.en (fast, ~40 MB)</option></select></label>
+    <span>🔒 Audio and transcripts never leave your device.</span>
+  </footer>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
