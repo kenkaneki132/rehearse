@@ -12,7 +12,7 @@ It also generates **questions from your own résumé**, one probing question per
 
 **Live:** https://kenkaneki132.github.io/rehearse/ (installable as an app; the shell works offline)
 
-> **Inspiration:** AI interview coaches are a recurring hackathon favorite, e.g. [WiNG.it](https://cise.ufl.edu/2026/05/with-an-eye-on-successful-job-interviews-these-students-are-not-winging-it/) (Best New Hackers, UF WiNGHacks) and many Devpost entries. Most send your voice to cloud APIs. Rehearse is an independent build that keeps everything on-device and makes the scoring **transparent and testable** instead of "ask an LLM for a grade".
+> **Why I built this:** Preparing for internship interviews, I recorded my answers on my phone and played them back. The recordings were painful in a useful way: too many "um"s, results I never put a number on, and stories that said "we" when the interviewer wanted to know what *I* did. Then I had to judge every answer by ear. The AI coaches I tried sent my voice to a cloud service and handed back a grade with no reasoning. Rehearse is the tool I wanted: it stays on my device and every score points to a rule I can read.
 
 ## Why it's useful
 
